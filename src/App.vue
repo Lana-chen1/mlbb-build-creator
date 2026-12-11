@@ -1,86 +1,119 @@
 <template>
   <div id="app">
-    <header>
-      <h1>⚔️ MLBB BUILD CREATOR</h1>
-      <p>Create and save your Mobile Legends builds!</p>
-    </header>
 
-    <main>
-      <section class="card">
-        <h2>Create Your Build</h2>
 
-        <label>Build Name</label>
-        <input
-          v-model="buildName"
-          type="text"
-          placeholder="Enter your build name"
-        >
+    <div v-if="currentPage === 'home'" class="home-page">
+      <header>
+        <h1>⚔️ MLBB BUILD CREATOR</h1>
+        <p>Create and save your Mobile Legends builds!</p>
+      </header>
 
-        <label>Select Hero</label>
-        <select v-model="selectedHero">
-          <option v-for="hero in heroes" :key="hero">
-            {{ hero }}
-          </option>
-        </select>
-
-        <label>Select Battle Spell</label>
-        <select v-model="selectedSpell">
-          <option v-for="spell in spells" :key="spell">
-            {{ spell }}
-          </option>
-        </select>
-
-        <label>Select Items (Maximum 3)</label>
-
-        <div class="items">
-          <button
-            v-for="item in items"
-            :key="item"
-            @click="selectItem(item)"
-            :class="{ selected: selectedItems.includes(item) }"
-          >
-            {{ selectedItems.includes(item) ? '✓ ' : '+ ' }}
-            {{ item }}
-          </button>
-        </div>
-
-        <p class="message" v-if="message">
-          {{ message }}
+      <div class="home-content">
+        <h2>WELCOME, PLAYER!</h2>
+        <p>
+          Create your own Mobile Legends builds.
+          Choose your hero, Battle Spell and items
+          to prepare your strategy!
         </p>
 
-        <button class="save-button" @click="saveBuild">
-          Save Build
+        <button class="start-button" @click="currentPage = 'creator'">
+          CREATE BUILD
         </button>
-      </section>
+      </div>
 
-      <section class="card">
-        <h2>My Saved Builds</h2>
+      <footer>
+        MLBB Build Creator | Vue.js Project
+      </footer>
+    </div>
 
-        <p v-if="savedBuilds.length === 0">
-          No builds saved yet.
-        </p>
 
-        <div
-          class="build"
-          v-for="build in savedBuilds"
-          :key="build.id"
-        >
-          <h3>{{ build.name }}</h3>
+    <div v-else>
+      <header>
+        <h1>⚔️ MLBB BUILD CREATOR</h1>
+        <p>Create and save your Mobile Legends builds!</p>
+        <button class="home-button" @click="currentPage = 'home'">
+          ← Home
+        </button>
+      </header>
 
-          <p><strong>Hero:</strong> {{ build.hero }}</p>
-          <p><strong>Battle Spell:</strong> {{ build.spell }}</p>
-          <p><strong>Items:</strong> {{ build.items.join(', ') || 'None' }}</p>
+      <main>
+        <section class="card">
+          <h2>Create Your Build</h2>
 
-          <button class="delete-button" @click="deleteBuild(build.id)">
-            Delete Build
+          <label>Build Name</label>
+          <input
+            v-model="buildName"
+            type="text"
+            placeholder="Enter your build name"
+          >
+
+          <label>Select Hero</label>
+          <select v-model="selectedHero">
+            <option v-for="hero in heroes" :key="hero">
+              {{ hero }}
+            </option>
+          </select>
+
+          <label>Select Battle Spell</label>
+          <select v-model="selectedSpell">
+            <option v-for="spell in spells" :key="spell">
+              {{ spell }}
+            </option>
+          </select>
+
+          <label>Select Items (Maximum 3)</label>
+
+          <div class="items">
+            <button
+              v-for="item in items"
+              :key="item"
+              @click="selectItem(item)"
+              :class="{ selected: selectedItems.includes(item) }"
+            >
+              {{ selectedItems.includes(item) ? '✓ ' : '+ ' }}
+              {{ item }}
+            </button>
+          </div>
+
+          <p class="message" v-if="message">
+            {{ message }}
+          </p>
+
+          <button class="save-button" @click="saveBuild">
+            Save Build
           </button>
-        </div>
-      </section>
-    </main>
+        </section>
 
-    <footer>
-      MLBB Build Creator | Vue.js Project
-    </footer>
+        <section class="card">
+          <h2>My Saved Builds</h2>
+
+          <p v-if="savedBuilds.length === 0">
+            No builds saved yet.
+          </p>
+
+          <div
+            class="build"
+            v-for="build in savedBuilds"
+            :key="build.id"
+          >
+            <h3>{{ build.name }}</h3>
+
+            <p><strong>Hero:</strong> {{ build.hero }}</p>
+            <p><strong>Battle Spell:</strong> {{ build.spell }}</p>
+            <p><strong>Items:</strong> {{ build.items.join(', ') || 'None' }}</p>
+
+            <button class="delete-button" @click="deleteBuild(build.id)">
+              Delete Build
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        MLBB Build Creator | Vue.js Project
+      </footer>
+    </div>
+
   </div>
 </template>
 
@@ -90,6 +123,8 @@ export default {
 
   data() {
     return {
+      currentPage: 'home',
+
       buildName: '',
       selectedHero: 'Layla',
       selectedSpell: 'Flicker',
@@ -227,6 +262,60 @@ header p {
   color: #cbd5e1;
 }
 
+/* HOME PAGE */
+
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.home-content h2 {
+  color: #facc15;
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.home-content p {
+  color: #cbd5e1;
+  max-width: 550px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.start-button {
+  padding: 16px 40px;
+  background: #eab308;
+  color: #172033;
+  font-size: 17px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.start-button:hover {
+  background: #facc15;
+  transform: scale(1.05);
+}
+
+.home-button {
+  margin-top: 15px;
+  background: #293950;
+  color: white;
+  border: 1px solid #475569;
+}
+
+/* BUILD CREATOR */
+
 main {
   width: 90%;
   max-width: 1000px;
@@ -328,6 +417,10 @@ footer {
 @media (max-width: 700px) {
   main {
     grid-template-columns: 1fr;
+  }
+
+  .home-content h2 {
+    font-size: 28px;
   }
 }
 </style>
